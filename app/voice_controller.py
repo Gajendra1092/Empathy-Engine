@@ -7,7 +7,7 @@ class VoiceController:
         self.detector = EmotionDetector()
         self.synthesizer = TTSSynthesizer()
         
-        # Define voice parameter mappings for each emotion
+        # Base voice parameter mappings for each emotion
         self.voice_config = {
             'excited': {
                 'rate': 180,      # Very fast
@@ -51,22 +51,58 @@ class VoiceController:
             }
         }
     
+    def _apply_intensity_scaling(self, config, polarity):
+        """
+        Apply intensity scaling to voice parameters based on emotion polarity.
+        Polarity ranges from -1.0 (very negative) to 1.0 (very positive).
+        
+        This creates dynamic adjustments where:
+        - Strong emotions get more dramatic parameter changes
+        - Weak emotions get subtle changes
+        - Neutral always stays at baseline
+        """
+        # Create a copy to avoid modifying original
+        scaled_config = config.copy()
+        
+        # Scale rate (speed) based on polarity intensity
+        base_rate = scaled_config['rate']
+        rate_adjustment = polarity * 30  # Up to ±30 wpm change
+        scaled_config['rate'] = int(base_rate + rate_adjustment)
+        scaled_config['rate'] = max(80, min(200, scaled_config['rate']))  # Keep within reasonable range
+        
+        # Scale pitch based on polarity
+        base_pitch = scaled_config['pitch']
+        pitch_adjustment = polarity * 0.4
+        scaled_config['pitch'] = round(base_pitch + pitch_adjustment, 2)
+        scaled_config['pitch'] = max(0.5, min(2.0, scaled_config['pitch']))  # Keep within range
+        
+        # Scale volume based on absolute intensity (stronger emotions = louder)
+        abs_intensity = abs(polarity)
+        volume_adjustment = abs_intensity * 0.15
+        scaled_config['volume'] = round(min(1.0, config['volume'] + volume_adjustment), 2)
+        
+        return scaled_config
+    
     def process_text(self, text, output_filename='speech.wav'):
         """
-        Main method: detect emotion, apply voice changes, and generate audio
+        Main method: detect emotion, apply intensity scaling, and generate audio
         """
-        # Detect emotion
+        # Detect emotion and polarity
         emotion_result = self.detector.detect(text)
         emotion = emotion_result['emotion']
+        polarity = emotion_result['polarity']
         
-        # Get voice config for this emotion
+        # Get base voice config for this emotion
         config = self.voice_config[emotion]
         
-        # Apply voice settings
+        # Apply intensity scaling based on polarity strength
+        scaled_config = self._apply_intensity_scaling(config, polarity)
+        
+        # Apply voice settings with scaled values
         self.synthesizer.set_voice_params(
-            rate=config['rate'],
-            pitch=config['pitch'],
-            volume=config['volume']
+            rate=scaled_config['rate'],
+            pitch=scaled_config['pitch'],
+            volume=scaled_config['volume']
         )
         
         # Generate audio
@@ -74,8 +110,13 @@ class VoiceController:
         
         return {
             'emotion': emotion,
-            'polarity': emotion_result['polarity'],
-            'voice_config': config,
+            'polarity': round(polarity, 2),
+            'intensity': round(abs(polarity), 2),
+            'voice_config': {
+                'rate': scaled_config['rate'],
+                'pitch': scaled_config['pitch'],
+                'volume': scaled_config['volume']
+            },
             'audio_file': audio_file,
             'text': text
         }
