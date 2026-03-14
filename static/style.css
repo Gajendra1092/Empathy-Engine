@@ -6,7 +6,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    background-attachment: fixed;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -15,31 +16,40 @@ body {
 }
 
 .container {
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     max-width: 700px;
     width: 100%;
     overflow: hidden;
 }
 
 header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    backdrop-filter: blur(10px);
     color: white;
     padding: 50px 20px;
     text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 header h1 {
     font-size: 2.8em;
     margin-bottom: 10px;
     font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 header .subtitle {
     font-size: 1.2em;
-    opacity: 0.95;
+    opacity: 0.9;
     font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 main {
@@ -54,53 +64,64 @@ label {
     display: block;
     margin-bottom: 12px;
     font-weight: 600;
-    color: #333;
+    color: rgba(255, 255, 255, 0.9);
     font-size: 1.05em;
 }
 
 textarea {
     width: 100%;
     padding: 15px;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
     font-family: inherit;
     font-size: 1em;
     resize: vertical;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
     line-height: 1.5;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    color: white;
+}
+
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
 }
 
 textarea:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+    border-color: rgba(102, 126, 234, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 12px rgba(102, 126, 234, 0.4);
 }
 
 .hint {
     display: block;
     margin-top: 8px;
-    color: #999;
+    color: rgba(255, 255, 255, 0.6);
     font-size: 0.9em;
 }
 
 button {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+    backdrop-filter: blur(10px);
     color: white;
-    border: none;
-    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
     font-size: 1.05em;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
     margin-top: 15px;
     letter-spacing: 0.5px;
 }
 
 button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, rgba(102, 126, 234, 1), rgba(118, 75, 162, 1));
+    box-shadow: 0 12px 24px rgba(102, 126, 234, 0.5);
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
 button:active {
@@ -110,22 +131,26 @@ button:active {
 .results-section {
     margin-top: 30px;
     padding: 25px;
-    background: #f8f9fa;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
     border-radius: 12px;
-    border-left: 5px solid #667eea;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 3px solid rgba(102, 126, 234, 0.6);
 }
 
 .emotion-display h2 {
     margin-bottom: 25px;
-    color: #333;
+    color: rgba(255, 255, 255, 0.95);
     font-size: 1.3em;
 }
 
 .emotion-main {
     margin-bottom: 25px;
     padding: 20px;
-    background: white;
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .emotion-badge {
@@ -137,46 +162,56 @@ button:active {
     font-size: 0.95em;
     letter-spacing: 1px;
     margin-bottom: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .emotion-badge.excited {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    color: white;
+    background: rgba(240, 147, 251, 0.15);
+    color: #ff9edc;
+    border: 1px solid rgba(240, 147, 251, 0.3) !important;
 }
 
 .emotion-badge.happy {
-    background: #ffecd2;
-    color: #ff6b3d;
+    background: rgba(255, 195, 90, 0.15);
+    color: #ffc35a;
+    border: 1px solid rgba(255, 195, 90, 0.3) !important;
 }
 
 .emotion-badge.positive {
-    background: #d4edda;
-    color: #155724;
+    background: rgba(76, 175, 80, 0.15);
+    color: #81c784;
+    border: 1px solid rgba(76, 175, 80, 0.3) !important;
 }
 
 .emotion-badge.neutral {
-    background: #e2e3e5;
-    color: #383d41;
+    background: rgba(158, 158, 158, 0.15);
+    color: #b0b0b0;
+    border: 1px solid rgba(158, 158, 158, 0.3) !important;
 }
 
 .emotion-badge.inquisitive {
-    background: #cfe2ff;
-    color: #084298;
+    background: rgba(63, 145, 233, 0.15);
+    color: #64b5f6;
+    border: 1px solid rgba(63, 145, 233, 0.3) !important;
 }
 
 .emotion-badge.negative {
-    background: #f8d7da;
-    color: #721c24;
+    background: rgba(244, 67, 54, 0.15);
+    color: #ef9a9a;
+    border: 1px solid rgba(244, 67, 54, 0.3) !important;
 }
 
 .emotion-badge.sad {
-    background: #d1ecf1;
-    color: #0c5460;
+    background: rgba(0, 188, 212, 0.15);
+    color: #80deea;
+    border: 1px solid rgba(0, 188, 212, 0.3) !important;
 }
 
 .emotion-badge.angry {
-    background: #f5c6cb;
-    color: #721c24;
+    background: rgba(255, 87, 34, 0.15);
+    color: #ffab91;
+    border: 1px solid rgba(255, 87, 34, 0.3) !important;
 }
 
 .polarity-info {
@@ -186,10 +221,11 @@ button:active {
 .polarity-bar {
     width: 100%;
     height: 8px;
-    background: #ddd;
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     overflow: hidden;
     margin-top: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .polarity-fill {
@@ -201,15 +237,17 @@ button:active {
 .polarity-text {
     display: block;
     margin-top: 8px;
-    color: #666;
+    color: rgba(255, 255, 255, 0.7);
     font-size: 0.9em;
 }
 
 .config-section {
     margin-top: 20px;
     padding: 15px;
-    background: white;
+    background: rgba(255, 255, 255, 0.05);
     border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
 }
 
 .config-list {
@@ -220,8 +258,8 @@ button:active {
 
 .config-list li {
     padding: 10px 0;
-    color: #555;
-    border-bottom: 1px solid #f0f0f0;
+    color: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     display: flex;
     justify-content: space-between;
 }
@@ -233,19 +271,23 @@ button:active {
 .audio-section {
     margin-top: 30px;
     padding: 20px;
-    background: white;
+    background: rgba(255, 255, 255, 0.05);
     border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
 }
 
 .audio-section h3 {
-    color: #333;
+    color: rgba(255, 255, 255, 0.95);
     margin-bottom: 15px;
     font-size: 1.1em;
 }
 
 audio {
     border-radius: 6px;
-    background: #f8f9fa;
+    background: rgba(255, 255, 255, 0.08);
+    filter: invert(0.8);
+    width: 100%;
 }
 
 .loading {
@@ -257,7 +299,7 @@ audio {
 .spinner {
     width: 40px;
     height: 40px;
-    border: 4px solid #f3f3f3;
+    border: 4px solid rgba(255, 255, 255, 0.2);
     border-top: 4px solid #667eea;
     border-radius: 50%;
     animation: spin 1s linear infinite;
@@ -270,17 +312,17 @@ audio {
 }
 
 .loading p {
-    color: #667eea;
+    color: rgba(102, 126, 234, 0.9);
     font-weight: 600;
 }
 
 .error {
-    background: #f8d7da;
-    color: #721c24;
+    background: rgba(244, 67, 54, 0.15);
+    color: #ef9a9a;
     padding: 15px;
     border-radius: 8px;
     margin-top: 20px;
-    border: 1px solid #f5c6cb;
+    border: 1px solid rgba(244, 67, 54, 0.3);
 }
 
 .hidden {
