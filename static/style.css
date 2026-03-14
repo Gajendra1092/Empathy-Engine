@@ -16,9 +16,9 @@ body {
 
 .container {
     background: white;
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-    max-width: 600px;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 700px;
     width: 100%;
     overflow: hidden;
 }
@@ -26,68 +26,81 @@ body {
 header {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    padding: 40px 20px;
+    padding: 50px 20px;
     text-align: center;
 }
 
 header h1 {
-    font-size: 2.5em;
+    font-size: 2.8em;
     margin-bottom: 10px;
+    font-weight: 700;
 }
 
 header .subtitle {
-    font-size: 1.1em;
-    opacity: 0.9;
+    font-size: 1.2em;
+    opacity: 0.95;
+    font-weight: 300;
 }
 
 main {
-    padding: 40px;
+    padding: 45px;
 }
 
 .input-section {
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 }
 
 label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     font-weight: 600;
     color: #333;
+    font-size: 1.05em;
 }
 
 textarea {
     width: 100%;
-    padding: 12px;
-    border: 2px solid #ddd;
-    border-radius: 6px;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
     font-family: inherit;
     font-size: 1em;
     resize: vertical;
-    transition: border-color 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    line-height: 1.5;
 }
 
 textarea:focus {
     outline: none;
     border-color: #667eea;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+}
+
+.hint {
+    display: block;
+    margin-top: 8px;
+    color: #999;
+    font-size: 0.9em;
 }
 
 button {
     width: 100%;
-    padding: 12px;
+    padding: 14px;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     border: none;
-    border-radius: 6px;
-    font-size: 1em;
+    border-radius: 8px;
+    font-size: 1.05em;
     font-weight: 600;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
     margin-top: 15px;
+    letter-spacing: 0.5px;
 }
 
 button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
 }
 
 button:active {
@@ -96,35 +109,44 @@ button:active {
 
 .results-section {
     margin-top: 30px;
-    padding: 20px;
+    padding: 25px;
     background: #f8f9fa;
-    border-radius: 8px;
+    border-radius: 12px;
+    border-left: 5px solid #667eea;
 }
 
 .emotion-display h2 {
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     color: #333;
+    font-size: 1.3em;
 }
 
-.result-item {
-    margin-bottom: 15px;
-    padding: 12px;
+.emotion-main {
+    margin-bottom: 25px;
+    padding: 20px;
     background: white;
-    border-radius: 6px;
-}
-
-.result-item label {
-    margin-bottom: 8px;
-    display: block;
+    border-radius: 8px;
 }
 
 .emotion-badge {
     display: inline-block;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 700;
     text-transform: uppercase;
-    font-size: 0.9em;
+    font-size: 0.95em;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.emotion-badge.excited {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.emotion-badge.happy {
+    background: #ffecd2;
+    color: #ff6b3d;
 }
 
 .emotion-badge.positive {
@@ -132,53 +154,149 @@ button:active {
     color: #155724;
 }
 
-.emotion-badge.negative {
-    background: #f8d7da;
-    color: #721c24;
-}
-
 .emotion-badge.neutral {
     background: #e2e3e5;
     color: #383d41;
 }
 
-#voice-config-list {
-    list-style: none;
-    padding: 0;
+.emotion-badge.inquisitive {
+    background: #cfe2ff;
+    color: #084298;
 }
 
-#voice-config-list li {
-    padding: 6px 0;
+.emotion-badge.negative {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.emotion-badge.sad {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.emotion-badge.angry {
+    background: #f5c6cb;
+    color: #721c24;
+}
+
+.polarity-info {
+    margin-top: 15px;
+}
+
+.polarity-bar {
+    width: 100%;
+    height: 8px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.polarity-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f5576c, #667eea);
+    transition: width 0.3s ease;
+}
+
+.polarity-text {
+    display: block;
+    margin-top: 8px;
     color: #666;
+    font-size: 0.9em;
+}
+
+.config-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+}
+
+.config-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.config-list li {
+    padding: 10px 0;
+    color: #555;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.config-list li:last-child {
+    border-bottom: none;
 }
 
 .audio-section {
-    margin-top: 25px;
+    margin-top: 30px;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
 }
 
 .audio-section h3 {
     color: #333;
     margin-bottom: 15px;
+    font-size: 1.1em;
 }
 
-.loading,
-.error {
-    text-align: center;
-    padding: 20px;
+audio {
     border-radius: 6px;
-    margin-top: 20px;
+    background: #f8f9fa;
 }
 
 .loading {
-    background: #e7f3ff;
-    color: #0066cc;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 30px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: #667eea;
+    font-weight: 600;
 }
 
 .error {
     background: #f8d7da;
     color: #721c24;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid #f5c6cb;
 }
 
 .hidden {
     display: none !important;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2em;
+    }
+    
+    main {
+        padding: 30px 20px;
+    }
+    
+    .emotion-badge {
+        font-size: 0.85em;
+    }
 }
